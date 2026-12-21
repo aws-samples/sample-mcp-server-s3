@@ -24,13 +24,27 @@ Expose AWS S3 Data through **Resources**. (think of these sort of like GET endpo
 
 ### Usage with Claude Desktop
 
+Run this sample from a local checkout of this repository. With Git, Python 3.12 or
+later, and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
+
+```bash
+git clone https://github.com/aws-samples/sample-mcp-server-s3.git
+cd sample-mcp-server-s3
+uv sync --locked
+```
+
 #### Claude Desktop
 
 On MacOS: `~/Library/Application\ Support/Claude/claude_desktop_config.json`
 On Windows: `%APPDATA%/Claude/claude_desktop_config.json`
 
+Add the configuration below, replacing `/absolute/path/to/sample-mcp-server-s3`
+with the absolute path to your checkout. On Windows, use forward slashes or escape
+backslashes in the JSON path. The `s3-mcp-server` command runs the entry point from
+the local project.
+
 <details>
-  <summary>Development/Unpublished Servers Configuration</summary>
+  <summary>Local Source Configuration</summary>
 
 ```json
 {
@@ -39,8 +53,9 @@ On Windows: `%APPDATA%/Claude/claude_desktop_config.json`
       "command": "uv",
       "args": [
         "--directory",
-        "/Users/user/generative_ai/model_context_protocol/s3-mcp-server",
+        "/absolute/path/to/sample-mcp-server-s3",
         "run",
+        "--locked",
         "s3-mcp-server"
       ]
     }
@@ -48,23 +63,6 @@ On Windows: `%APPDATA%/Claude/claude_desktop_config.json`
 }
 ```
 
-</details>
-
-<details>
-  <summary>Published Servers Configuration</summary>
-
-```json
-{
-  "mcpServers": {
-    "s3-mcp-server": {
-      "command": "uvx",
-      "args": [
-        "s3-mcp-server"
-      ]
-    }
-  }
-}
-  ```
 </details>
 
 ## Development
@@ -103,7 +101,7 @@ experience, we strongly recommend using the [MCP Inspector](https://github.com/m
 You can launch the MCP Inspector via [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) with this command:
 
 ```bash
-npx @modelcontextprotocol/inspector uv --directory /Users/user/generative_ai/model_context_protocol/s3-mcp-server run s3-mcp-server
+npx @modelcontextprotocol/inspector uv --directory "/absolute/path/to/sample-mcp-server-s3" run --locked s3-mcp-server
 ```
 
 
